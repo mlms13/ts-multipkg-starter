@@ -9,7 +9,9 @@
   labels: ['dependencies'],
 
   timezone: 'America/Denver',
-  schedule: ['before 9am on monday'],
+  // Keep this a full day: hosted Renovate runs at unpredictable times, and a
+  // window it misses costs a whole week of updates.
+  schedule: ['on monday'],
 
   // pnpm limits to 24h, this policy is intentionally even longer to avoid
   // any awkward timing gaps
@@ -21,7 +23,7 @@
   // red with no PR to fix it.
   lockFileMaintenance: {
     enabled: true,
-    schedule: ['before 9am on monday'],
+    schedule: ['on monday'],
   },
 
   // osv.dev needs no per-repo setup, unlike GitHub's Dependabot alerts, so

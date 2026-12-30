@@ -1,8 +1,9 @@
 # Agent instructions
 
 A pnpm + Turborepo TypeScript monorepo template. Feature packages live in
-`packages/`; shared eslint/prettier/tsconfig/vitest config lives in
-`packages/configs` (`@my-project/configs`).
+`packages/`; shared prettier/tsconfig/vitest config lives in
+`packages/configs` (`@my-project/configs`), and shared lint rules in the root
+`.oxlintrc.json`.
 
 ## Working in this repo
 
@@ -14,10 +15,11 @@ A pnpm + Turborepo TypeScript monorepo template. Feature packages live in
 - Shared dependency versions live in the catalog in `pnpm-workspace.yaml`.
   Reference them from package.json files with `catalog:`; update versions in
   the catalog, not in individual packages.
-- Each package declares its lint environment explicitly by re-exporting a
-  preset (`server` | `client` | `isomorphic`) from `@my-project/configs/eslint`
-  in its own `eslint.config.mjs`. Prefer explicit configuration over
-  auto-discovery.
+- Each package has its own `.oxlintrc.json` that `extends` the root one and
+  declares that package's environment (`env.node`, `env.browser`, or neither
+  for isomorphic code). Oxlint uses only the nearest config, so a package
+  without one, or without the `extends`, silently loses its environment or the
+  shared rules.
 - `CLAUDE.md` files are symlinks to sibling `AGENTS.md` files, kept in sync by
   `pnpm run claude-symlinks:fix` and verified in CI. Edit `AGENTS.md`; never
   create a `CLAUDE.md` by hand.

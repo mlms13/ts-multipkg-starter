@@ -4,21 +4,14 @@ packages:
 # Shared dependency versions. Packages reference these with "catalog:" so every
 # workspace stays on one pinned version. Update here, not in package.json files.
 catalog:
-  '@eslint/js': ^10.0.1
   '@trivago/prettier-plugin-sort-imports': ^6.0.2
-  '@typescript-eslint/eslint-plugin': ^8.63.0
-  '@typescript-eslint/parser': ^8.63.0
-  eslint: ^10.6.0
-  eslint-config-prettier: ^10.1.8
-  eslint-plugin-react-hooks: ^7.1.1
-  globals: ^17.7.0
   husky: ^9.1.7
   lint-staged: ^17.0.8
+  oxlint: ^1.100.0
+  oxlint-tsgolint: ^7.1.2000
   prettier: ^3.9.4
   tsdown: ^0.23.0
   turbo: ^2.10.4
-  # typescript stays on 6.x: typescript-eslint (and the tsc-based typecheck
-  # scripts) don't support the native TS 7 compiler yet.
   typescript: ^6.0.3
   vitest: ^4.1.10
   '@types/node': ^26.1.1

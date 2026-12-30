@@ -1,13 +1,16 @@
-npx lint-staged
-
 # Typecheck only — tests and build are deliberately excluded so that
 # failing-tests-first (TDD) work doesn't block commits. CI runs the full
 # `check` gate.
 #
+# Runs before lint-staged because its `^build` produces the declarations that
+# type-aware lint reads; without them, sibling-package imports resolve as `any`.
+#
 # On the initial commit there is no HEAD to diff against, so run across all
 # packages; otherwise only check packages affected since the last commit.
 if git rev-parse --verify HEAD >/dev/null 2>&1; then
-  pnpm run typecheck:affected
+  pnpm run typecheck:affected || exit 1
 else
-  pnpm run typecheck
+  pnpm run typecheck || exit 1
 fi
+
+npx lint-staged

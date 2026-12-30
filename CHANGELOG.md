@@ -3,6 +3,27 @@
 Notable changes to this template, for the benefit of projects that started
 from it. Some entries originated in downstream forks.
 
+## 2026-12
+
+### Changed
+
+- **oxlint replaces ESLint** — the enforced rules and severities are the same,
+  now listed in the root `.oxlintrc.json`. Each package's `eslint.config.mjs`
+  preset becomes a small `.oxlintrc.json` that extends the root and declares
+  its environment. Type-aware rules run through `oxlint-tsgolint`, which
+  bundles its own TypeScript, so lint no longer holds `typescript` at 6.x.
+  Gotchas: only the nearest config applies, so every package needs the
+  `extends`; and override globs match at any depth unless they start with `./`.
+- **Pre-commit typechecks before linting** — see the fix below. Keep the
+  first-commit guard when porting this.
+
+### Fixed
+
+- **Lint waits for upstream builds** — type-aware lint reads sibling packages'
+  built declarations, but nothing made turbo build them first, so imports could
+  silently resolve as `any`. Lint now depends on `^build`, and config changes
+  invalidate cached lint results.
+
 ## 2026-07
 
 ### Added

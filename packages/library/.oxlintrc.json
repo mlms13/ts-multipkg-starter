@@ -1,0 +1,6 @@
+{
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  "extends": ["../../.oxlintrc.json"]
+  // Isomorphic: no env, so both Node and browser globals are flagged. Import
+  // what you need in source.
+}

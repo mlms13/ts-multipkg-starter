@@ -4,7 +4,6 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./eslint": "./eslint/index.mjs",
     "./vitest": {
       "types": "./vitest/index.d.mts",
       "default": "./vitest/index.mjs"
@@ -19,13 +18,7 @@
     "format:fix": "prettier --write ."
   },
   "dependencies": {
-    "@eslint/js": "catalog:",
     "@trivago/prettier-plugin-sort-imports": "catalog:",
-    "@typescript-eslint/eslint-plugin": "catalog:",
-    "@typescript-eslint/parser": "catalog:",
-    "eslint-config-prettier": "catalog:",
-    "eslint-plugin-react-hooks": "catalog:",
-    "globals": "catalog:",
     "vitest": "catalog:"
   }
 }

@@ -4,7 +4,7 @@ packages:
 # Shared dependency versions. Packages reference these with "catalog:" so every
 # workspace stays on one pinned version. Update here, not in package.json files.
 catalog:
-  '@trivago/prettier-plugin-sort-imports': ^6.0.2
+  '@trivago/prettier-plugin-sort-imports': ^7.0.0
   husky: ^9.1.7
   lint-staged: ^17.0.8
   oxlint: ^1.100.0

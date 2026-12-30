@@ -10,7 +10,7 @@ import { configDefaults, defineConfig } from 'vitest/config';
  */
 export const baseConfig = {
   test: {
-    globals: false, // Explicit imports required (matches eslint config)
+    globals: false, // Explicit imports required (matches lint config)
     environment: 'node',
     passWithNoTests: true, // Allow commits when no tests exist yet
     include: [

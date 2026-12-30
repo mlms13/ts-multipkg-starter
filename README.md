@@ -11,11 +11,11 @@ This template makes some assumptions about project structure (e.g. it's currentl
 1. Clone this repo
 2. Edit `name`, `description`, and `author` in the root `package.json`
 3. Edit the IIFE `name` in `packages/client/tsdown.config.ts` if you publish a browser build—the default `"Client"` is generic and may collide with other scripts
-4. Shared configs live in `packages/configs` (`@my-project/configs`). Each package's `eslint.config.mjs` imports the preset matching its runtime environment (`server` | `client` | `isomorphic`):
+4. Shared configs live in `packages/configs` (`@my-project/configs`). Shared lint rules live in the root `.oxlintrc.json`; each package's own `.oxlintrc.json` extends it and declares its runtime environment:
    - `server` gets Node globals
    - `client` gets browser globals and React Hooks rules
-   - `isomorphic` gets neither; customize the presets in `packages/configs/eslint/index.mjs`
-5. **Not Using React?** Update the `jsx` option in `packages/configs/tsconfig/base.json` and the hooks rules in `packages/configs/eslint/index.mjs`
+   - `library` is isomorphic, so it gets neither
+5. **Not Using React?** Update the `jsx` option in `packages/client/tsconfig.json` and the hooks rules in `packages/client/.oxlintrc.json`
 6. **Not Using Vitest?** Update import order in `packages/configs/prettier/index.js`
 7. **Not Using Fastify/Dotenv?** Update dependencies in `packages/server/package.json`
 8. **Dependency updates** — Enable **Dependabot alerts** under Settings → Code security
@@ -39,9 +39,9 @@ This template makes some assumptions about project structure (e.g. it's currentl
 
 ### Code Quality
 
-- `eslint` with most TS defaults, plus extra strictness
+- `oxlint` with an explicit rule list: most ESLint and typescript-eslint recommended rules, plus extra strictness. Type-aware rules run through `oxlint-tsgolint`
 - `prettier` with trailing commas, semicolons, and import sorting
-- Husky running lint-staged and affected-package typechecks pre-commit; tests and build are deliberately left to CI so failing-tests-first (TDD) work can be committed
+- Husky running affected-package typechecks and lint-staged pre-commit; tests and build are deliberately left to CI so failing-tests-first (TDD) work can be committed
 - `pnpm run check` runs the full gate (symlinks, typecheck, lint, test, build, format) — CI runs exactly this script
 
 ### Dependency Updates

@@ -40,11 +40,9 @@ Candidates for removal: entries in the `pnpm-workspace.yaml` catalog, root
 references anymore.
 
 **Keep deps imported by a shared config, even if no package seems to use it.**
-`packages/configs/eslint/index.mjs` unconditionally imports
-`eslint-plugin-react-hooks` and `globals` at module top level — pruning either
-one breaks linting for every remaining package, even if no frontend package is
-left. Check the imports in `packages/configs/` before removing anything they
-might load.
+Check the imports in `packages/configs/` before removing anything they might
+load. `oxlint-tsgolint` is never imported at all: oxlint loads it to run the
+type-aware rules.
 
 For every other candidate, keep it if any surviving file still references it:
 
@@ -52,10 +50,8 @@ For every other candidate, keep it if any surviving file still references it:
 grep -rn "\"<dep>\"" packages/*/package.json package.json .lintstagedrc.cjs
 ```
 
-Default to keeping the presets in `packages/configs/eslint/index.mjs` — an
-unused preset costs nothing and a future package may want it. Only strip a
-preset (plus its now-unused imports and deps) if the user explicitly asks to
-drop support for that package type.
+Lint needs no cleanup: a package's environment and extra rules live in its own
+`.oxlintrc.json`, which goes with it. Leave the root `.oxlintrc.json` alone.
 
 ## Done
 
